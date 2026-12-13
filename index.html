@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qorvex Studio – Short-form video editing</title>
+<meta name="claude:search" content="Qorvex Studio is a one-page website for a professional mobile video editor who edits short-form videos on a phone. Visitors see the editing prices (30-second edit, 1-minute edit, captions and colour grading for Shorts) and the services included, then contact the editor. It has a video-timeline look with an animated playhead. Similar to a freelance video editor or Reels editor portfolio page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Qorvex Studio: professional mobile video editing for Reels, Shorts and TikTok. Edits from ₹500.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0F8; --surface:#FFFFFF; --ink:#16163A; --muted:#5B5D7D; --line:#D5D8EA;
+  --accent:#4B3BFF; --accent-ink:#FFFFFF; --clip1:#4B3BFF; --clip2:#FF6B5E; --clip3:#18B7A0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12122B; --surface:#1B1B3D; --ink:#EEF0FF; --muted:#A3A6CC; --line:#2E2E5C;
+    --accent:#7A6CFF; --accent-ink:#0E0E24; --clip1:#7A6CFF; --clip2:#FF7F73; --clip3:#2BD0B6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12122B; --surface:#1B1B3D; --ink:#EEF0FF; --muted:#A3A6CC; --line:#2E2E5C;
+  --accent:#7A6CFF; --accent-ink:#0E0E24; --clip1:#7A6CFF; --clip2:#FF7F73; --clip3:#2BD0B6;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.hero{padding:48px 0 40px}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em;max-width:11ch}
+.hero p{max-width:34em;color:var(--muted);font-size:1.15rem;margin:20px 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+/* timeline */
+.timeline{position:relative;margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;overflow:hidden}
+.ruler{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.track{display:flex;gap:6px;margin-bottom:8px;height:34px}
+.clip{border-radius:7px;font-size:.78rem;font-weight:700;color:#fff;padding:7px 10px;white-space:nowrap;overflow:hidden}
+.c1{background:var(--clip1)}.c2{background:var(--clip2)}.c3{background:var(--clip3)}
+.cap{background:transparent;border:2px dashed var(--line);color:var(--muted)}
+.playhead{position:absolute;top:0;bottom:0;left:16px;width:2px;background:var(--clip2);animation:scrub 5s linear infinite}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;width:14px;height:14px;background:var(--clip2);border-radius:3px 3px 50% 50%}
+@keyframes scrub{from{left:16px}to{left:calc(100% - 18px)}}
+
+section{padding:56px 0}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 30px}
+/* price list */
+.prices{display:grid;gap:14px}
+.price{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.price h3{font-size:1.35rem}
+.price p{margin:0;color:var(--muted);grid-column:1}
+.amt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.4rem;grid-column:2;grid-row:1/3;letter-spacing:-.02em}
+.price.main{border:2px solid var(--accent)}
+.note{margin-top:16px;color:var(--muted);font-size:.95rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.svc{padding:20px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}
+.svc:nth-child(3n+2){border-color:var(--clip2)}.svc:nth-child(3n){border-color:var(--clip3)}
+.svc h3{font-size:1.1rem;margin-bottom:4px}.svc p{margin:0;color:var(--muted);font-size:.96rem}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px 26px}
+.contact ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:520px){.amt{font-size:2rem}}
+body{background:radial-gradient(900px 500px at 90% -5%,rgba(138,60,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(255,107,94,.18),transparent 60%),radial-gradient(800px 500px at 100% 80%,rgba(31,200,227,.18),transparent 60%),var(--bg)}
+.hero{position:relative}
+.phone{width:150px;margin:30px 0 0;transform:rotate(-6deg);filter:drop-shadow(0 18px 30px rgba(75,59,255,.35))}
+@media (min-width:800px){.phone{position:absolute;right:0;top:30px;width:210px;margin:0}}
+.btn{background:linear-gradient(135deg,#6A4BFF,#B23CFF)}
+.contact a{color:var(--accent);font-weight:700;word-break:break-word}
+#welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(145deg,#1B1450,#5B2BD9 55%,#FF6B5E);color:#fff;transition:opacity .6s,visibility .6s}
+#welcome.hide{opacity:0;visibility:hidden}
+#welcome p{margin:0 0 6px;font-size:1.1rem;opacity:.85}
+.wt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.2rem,10vw,4.4rem);letter-spacing:.02em;line-height:1.05;margin-bottom:28px}
+#welcome .btn{border:0;font-size:1rem;cursor:pointer;background:#fff;color:#2A1A8A}
+.bform{display:grid;gap:14px;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.bform label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+.bform input,.bform select,.bform textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.bform .btn{justify-self:start}
+.phone{animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(-3deg)}}
+.js .hero h1,.js .hero>p,.js .actions,.js .timeline{opacity:0}
+.go .hero h1,.go .hero>p,.go .actions,.go .timeline{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.go .hero>p{animation-delay:.15s}.go .actions{animation-delay:.3s}.go .timeline{animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.price.main{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(75,59,255,0)}50%{box-shadow:0 0 0 8px rgba(75,59,255,.2)}}
+.wt{background:linear-gradient(90deg,#fff,#FFC1BA,#9FE8FF,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.btn{transition:transform .2s}.btn:hover{transform:translateY(-2px) scale(1.04)}
+.clip{animation:pc 3s ease-in-out infinite}.c2{animation-delay:.5s}.c3{animation-delay:1s}
+@keyframes pc{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+@media (prefers-reduced-motion:reduce){.phone,.price.main,.clip{animation:none}}
+#welcome #t1{min-height:1.6em}
+#welcome .wt{min-height:1.1em;margin-bottom:6px}
+.em{font-size:3rem;min-height:3.6rem;margin-bottom:18px;line-height:1.2}
+.em.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.typing::after{content:"";display:inline-block;width:3px;height:.9em;background:#fff;margin-left:4px;vertical-align:-.1em;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#welcome .btn{opacity:0;pointer-events:none;transition:opacity .5s}
+#welcome .btn.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="welcome" role="dialog" aria-label="Welcome"><div class="wc"><p id="t1"></p><div class="wt" id="t2"></div><div class="em" id="t3"></div><button id="enter" class="btn" type="button">Enter</button></div></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">Qorvex Studio</a>
+    <a class="btn ghost" href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Short videos, cut sharp.</h1>
+    <p>I’m a professional mobile video editor. Qorvex Studio edits Reels, Shorts and TikToks only, all on mobile. No long-form, so every video gets full attention and a fast turnaround.</p>
+    <div class="actions">
+      <a class="btn" href="#pricing">See prices</a>
+      <a class="btn ghost" href="#book">Book an edit</a>
+    </div>
+    <div class="phone" aria-hidden="true"><svg viewBox="0 0 200 380" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B5E"/><stop offset=".55" stop-color="#8A3CFF"/><stop offset="1" stop-color="#1FC8E3"/></linearGradient></defs><rect x="6" y="6" width="188" height="368" rx="30" fill="#16163A"/><rect x="16" y="16" width="168" height="348" rx="22" fill="url(#sc)"/><rect x="72" y="22" width="56" height="9" rx="4.5" fill="#16163A"/><circle cx="100" cy="150" r="34" fill="#fff" fill-opacity=".25"/><path d="M90 132 L120 150 L90 168 Z" fill="#fff"/><rect x="40" y="236" width="120" height="14" rx="7" fill="#fff"/><rect x="58" y="258" width="84" height="14" rx="7" fill="#fff" fill-opacity=".8"/><rect x="30" y="316" width="50" height="16" rx="4" fill="#fff" fill-opacity=".9"/><rect x="84" y="316" width="36" height="16" rx="4" fill="#fff" fill-opacity=".55"/><rect x="124" y="316" width="46" height="16" rx="4" fill="#fff" fill-opacity=".75"/></svg></div>
+    <div class="timeline" aria-hidden="true">
+      <div class="ruler"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span></div>
+      <div class="track"><div class="clip c1" style="flex:3">Hook</div><div class="clip c2" style="flex:5">Main cut</div><div class="clip c3" style="flex:3">Ending</div></div>
+      <div class="track"><div class="clip cap" style="flex:2">Captions</div><div class="clip cap" style="flex:4">Captions</div><div class="clip cap" style="flex:4">Captions</div></div>
+      <div class="track"><div class="clip c3" style="flex:12;opacity:.55">Colour grade</div></div>
+      <div class="playhead"></div>
+    </div>
+  </header>
+
+  <section id="pricing">
+    <h2>Prices</h2>
+    <p class="lead">Simple, fixed rates per video.</p>
+    <div class="prices">
+      <div class="price main">
+        <h3>1-minute full edit</h3>
+        <p>Complete edit of a video up to 1 minute.</p>
+        <div class="amt">₹1,500</div>
+      </div>
+      <div class="price">
+        <h3>30-second full edit</h3>
+        <p>Complete edit of a video up to 30 seconds.</p>
+        <div class="amt">₹800</div>
+      </div>
+      <div class="price">
+        <h3>Shorts: captions + colour grading</h3>
+        <p>Your footage stays as is. I add captions and colour grading.</p>
+        <div class="amt">₹500</div>
+      </div>
+    </div>
+    <p class="note">Only short-form content is accepted. Long-form videos are not offered.</p>
+  </section>
+
+  <section id="services">
+    <h2>What’s included</h2>
+    <p class="lead">Everything a short video needs to hold attention.</p>
+    <div class="services">
+      <div class="svc"><h3>Cutting and pacing</h3><p>Tight cuts that remove dead air and keep the pace up.</p></div>
+      <div class="svc"><h3>Captions</h3><p>Clear, readable subtitles timed to the speech.</p></div>
+      <div class="svc"><h3>Colour grading</h3><p>Consistent, clean colour across every clip.</p></div>
+      <div class="svc"><h3>Transitions and effects</h3><p>Smooth transitions that support the story.</p></div>
+      <div class="svc"><h3>Music and sound</h3><p>Background music and sound effects synced to the cuts.</p></div>
+      <div class="svc"><h3>Vertical format</h3><p>Exported 9:16, ready for Reels, Shorts and TikTok.</p></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Book an edit</h2>
+    <p class="lead">Fill this in and your email app opens with the request ready to send. You’ll get a Yes or No reply on your email.</p>
+    <form id="bookform" class="bform">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Your email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Package<select name="p"><option>1-minute full edit (₹1,500)</option><option>30-second full edit (₹800)</option><option>Shorts: captions + colour grading (₹500)</option></select></label>
+      <label>About your video<textarea name="d" rows="3" placeholder="Length, style, deadline, any link to your footage"></textarea></label>
+      <button class="btn" type="submit" style="border:0;font-size:1rem;cursor:pointer">Send booking request</button>
+      <p id="bmsg" class="note" role="status"></p>
+    </form>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Book your edit</h2>
+      <p class="lead" style="margin-bottom:0">Send your footage and tell me which package you want.</p>
+      <ul>
+        <li><strong>WhatsApp channel:</strong> <a href="https://whatsapp.com/channel/0029VazkYKf9hXEyOFwQVa1L" target="_blank" rel="noopener">Join Qorvex Studio on WhatsApp</a></li>
+        <li><strong>Email:</strong> <a href="mailto:x4gaming009@gmail.com">x4gaming009@gmail.com</a></li>
+        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/qorvexstudio7" target="_blank" rel="noopener">@qorvexstudio7</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>© 2026 Qorvex Studio. Professional mobile video editing.</footer>
+</div>
+<script>
+(function(){var w=document.getElementById('welcome'),b=document.getElementById('enter');
+function go(){try{var u=new SpeechSynthesisUtterance('Welcome to Qorvex Studio');u.lang='en-IN';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+w.classList.add('hide');document.body.style.overflow='';setTimeout(function(){w.remove()},700);}
+b.addEventListener('click',go);document.body.style.overflow='hidden';})();
+</script>
+<script>
+(function(){var f=document.getElementById('bookform');if(!f)return;
+f.addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(f);
+var sub='Booking request: '+d.get('p');
+var body='Hi Qorvex Studio,\n\nName: '+d.get('n')+'\nEmail: '+d.get('e')+'\nPackage: '+d.get('p')+'\n\nAbout my video:\n'+(d.get('d')||'-')+'\n\nPlease reply Yes or No.';
+document.getElementById('bmsg').textContent='Opening your email app. Press Send there to finish your booking.';
+window.location.href='mailto:x4gaming009@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);});})();
+</script>
+<script>
+(function(){var d=document,b=d.body;b.classList.add('js');
+var e=d.getElementById('enter');function go(){b.classList.add('go')}
+if(e)e.addEventListener('click',go);else go();
+var els=d.querySelectorAll('section h2,.lead,.price,.svc,.contact,.bform');
+els.forEach(function(x){x.classList.add('rv')});
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){en.forEach(function(i){if(i.isIntersecting){i.target.classList.add('in');o.unobserve(i.target)}})},{threshold:.15});els.forEach(function(x){o.observe(x)})}else{els.forEach(function(x){x.classList.add('in')})}
+})();
+</script>
+<script>
+(function(){var a=document.getElementById('t1'),b=document.getElementById('t2'),c=document.getElementById('t3'),btn=document.getElementById('enter');if(!a)return;
+function type(el,txt,sp,cb){el.classList.add('typing');var i=0;(function s(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(s,sp);else{el.classList.remove('typing');if(cb)cb()}})()}
+setTimeout(function(){btn.classList.add('show')},6000);
+type(a,'Welcome to',90,function(){type(b,'QORVEX STUDIO',110,function(){c.textContent='🥰';c.classList.add('pop');setTimeout(function(){btn.classList.add('show')},500)})});
+})();
+</script>
+</body>
+</html>
